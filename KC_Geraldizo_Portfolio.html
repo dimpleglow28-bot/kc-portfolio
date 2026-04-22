@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KC L. Geraldizo — Cebuano Language Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --rust: #b5522a;
+    --sage: #6b8068;
+    --mist: #e8e2d6;
+    --dim: #7a6e5f;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    left: -80px;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: 40px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .lang-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 6px 14px;
+    margin-bottom: 40px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 70px);
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    margin-top: 20px;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 32px 0;
+    animation: expandW 0.8s 0.45s ease both;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: #b0a898;
+    max-width: 360px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .hero-contact {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+
+  .hero-contact a {
+    color: var(--mist);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.2s;
+  }
+
+  .hero-contact a:hover { color: var(--gold); }
+
+  .contact-icon {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .hero-right {
+    background: var(--mist);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-right::before {
+    content: '"Bisaya ako,\A dili ko malimtan."';
+    white-space: pre;
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 11px;
+    color: rgba(26,18,9,0.2);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .stat-card {
+    background: white;
+    padding: 28px 24px;
+    border-radius: 2px;
+    border-left: 3px solid var(--gold);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--rust);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 6px;
+  }
+
+  .native-badge {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--gold);
+    padding: 14px 20px;
+    border-radius: 2px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    animation: fadeUp 0.8s 0.75s ease both;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 600px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: white;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 60px;
+  }
+
+  .about-body {
+    font-size: 16px;
+    color: #3d3529;
+    line-height: 1.85;
+  }
+
+  .about-body p + p { margin-top: 20px; }
+
+  .about-sidebar {}
+
+  .sidebar-block {
+    border-top: 1px solid var(--mist);
+    padding: 24px 0;
+  }
+
+  .sidebar-block:first-child { border-top: none; padding-top: 0; }
+
+  .sidebar-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 10px;
+  }
+
+  .sidebar-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .sidebar-sub {
+    font-size: 13px;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+
+  /* ── COMPETENCIES ── */
+  .comp-section {
+    background: var(--ink);
+  }
+
+  .comp-section .section-title { color: var(--cream); }
+  .comp-section .section-eyebrow { color: var(--gold); }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .comp-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.3s, border-color 0.3s;
+    cursor: default;
+  }
+
+  .comp-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  .comp-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .comp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .comp-desc {
+    font-size: 13px;
+    color: #8c8278;
+    line-height: 1.7;
+  }
+
+  .comp-tags {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold);
+    border-radius: 1px;
+  }
+
+  /* ── LANGUAGE PROFILE ── */
+  .lang-section {
+    background: var(--cream);
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .lang-card {
+    background: white;
+    padding: 40px;
+    border-radius: 2px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lang-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+  }
+
+  .lang-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .lang-card-sub {
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .proficiency-bar {
+    margin-bottom: 18px;
+  }
+
+  .prof-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+
+  .prof-track {
+    height: 4px;
+    background: var(--mist);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .prof-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--rust));
+    border-radius: 2px;
+    transform-origin: left;
+    animation: barGrow 1.2s ease both;
+  }
+
+  .regional-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .regional-list li {
+    font-size: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--mist);
+    color: var(--ink);
+    border-radius: 1px;
+    background: var(--mist);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-section {
+    background: white;
+  }
+
+  .timeline {
+    margin-top: 60px;
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 60px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -38px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-date {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .timeline-org {
+    font-size: 13px;
+    color: var(--dim);
+    margin-bottom: 24px;
+  }
+
+  .timeline-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .timeline-list li {
+    font-size: 14px;
+    color: #4a3f32;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .timeline-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+    top: 2px;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-section {
+    background: var(--mist);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .edu-card {
+    background: white;
+    padding: 32px;
+    border-radius: 2px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: transform 0.25s;
+  }
+
+  .edu-card:hover { transform: translateY(-4px); }
+
+  .edu-level {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .edu-school {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .edu-detail {
+    font-size: 13px;
+    color: var(--dim);
+    line-height: 1.6;
+  }
+
+  .edu-year {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--rust);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .highlight-pill {
+    display: inline-block;
+    background: rgba(181,82,42,0.1);
+    color: var(--rust);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--ink);
+    text-align: center;
+    padding: 120px 60px;
+  }
+
+  .cta-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold); }
+
+  .cta-body {
+    font-size: 15px;
+    color: #8c8278;
+    max-width: 480px;
+    margin: 0 auto 40px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(245,240,232,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rust); }
+
+  main { padding-top: 60px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandW {
+    from { width: 0; }
+    to   { width: 48px; }
+  }
+
+  @keyframes barGrow {
+    from { width: 0; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { padding: 60px 40px; }
+    .hero-left { padding: 120px 40px 60px; }
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .container { padding: 0 24px; }
+    .about-grid, .lang-grid { grid-template-columns: 1fr; gap: 40px; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">KC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#competencies">Skills</a></li>
+    <li><a href="#language">Language</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="lang-tag">Cebuano (Visaya) Language Expert</span>
+      <h1 class="hero-name">KC L.<br><em>Geraldizo</em></h1>
+      <p class="hero-subtitle">Linguist · Translator · AI Language Trainer</p>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">
+        A native Cebuano speaker and Business Administration graduate, blending financial acumen with deep linguistic roots to power the next generation of AI language tools.
+      </p>
+      <div class="hero-contact" id="contact">
+        <a href="mailto:kcgeraldizo.202100048@gmail.com">
+          <span class="contact-icon">@</span>
+          kcgeraldizo.202100048@gmail.com
+        </a>
+        <a href="tel:+639360247693">
+          <span class="contact-icon">✆</span>
+          +63 936 024 7693
+        </a>
+        <a href="#">
+          <span class="contact-icon">◎</span>
+          Linamon, Lanao del Norte, PH
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">Native</div>
+          <div class="stat-label">Cebuano Fluency</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1.71</div>
+          <div class="stat-label">Final CGPA (Latin Honors Range)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4 mo</div>
+          <div class="stat-label">Gov't OJT Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Bi-</div>
+          <div class="stat-label">Cebuano + English Lingual</div>
+        </div>
+      </div>
+      <div class="native-badge">
+        <span class="badge-dot"></span>
+        Native Bisaya Speaker — Linamon, LDN
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <p class="section-eyebrow">Who I Am</p>
+      <h2 class="section-title">Bridging language, <em>culture,</em> and technology</h2>
+      <div class="about-grid">
+        <div class="about-body">
+          <p>
+            I am KC L. Geraldizo — a native Cebuano (Bisaya) speaker born and raised in Linamon, Lanao del Norte, a region steeped in the living Visayan dialect. Cebuano is not just a language I learned; it is the language I think, feel, and dream in.
+          </p>
+          <p>
+            As a fresh graduate with a Bachelor of Business Administration in Financial Management, I bring a unique intersection of analytical precision and deep cultural-linguistic knowledge. My academic training taught me to communicate with clarity and accuracy — skills that translate seamlessly into translation, annotation, and AI language training work.
+          </p>
+          <p>
+            Through my internship at the Municipality of Linamon, I applied real-world documentation and communication skills — managing reports, collaborating across departments, and maintaining meticulous accuracy in written work. These experiences make me uniquely suited to contribute to Cebuano AI language projects where both detail and authenticity matter.
+          </p>
+          <p>
+            I am eager to channel my native linguistic fluency into a meaningful role — helping AI systems understand the nuances, rhythm, and soul of the Cebuano language.
+          </p>
+        </div>
+        <div class="about-sidebar">
+          <div class="sidebar-block">
+            <div class="sidebar-label">Available For</div>
+            <div class="sidebar-value">Remote Contract Work</div>
+            <div class="sidebar-sub">Immediate availability</div>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-label">Language Pair</div>
+            <div class="sidebar-value">Cebuano ↔ English</div>
+            <div class="sidebar-sub">Native + Advanced Proficiency</div>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-label">Academic Excellence</div>
+            <div class="sidebar-value">CGPA 1.71</div>
+            <div class="sidebar-sub">St. Peter's College · 2025</div>
+          </div>
+          <div class="sidebar-block">
+            <div class="sidebar-label">Work Style</div>
+            <div class="sidebar-value">Detail-Oriented</div>
+            <div class="sidebar-sub">Organized · Systematic · Collaborative</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCIES -->
+  <section class="comp-section" id="competencies">
+    <div class="container">
+      <p class="section-eyebrow">What I Offer</p>
+      <h2 class="section-title">Core <em>Competencies</em></h2>
+    </div>
+    <div class="comp-grid" style="margin-top:60px;">
+      <div class="comp-card">
+        <div class="comp-icon">🌐</div>
+        <div class="comp-title">Translation & Localization</div>
+        <div class="comp-desc">High-quality Cebuano–English translation preserving cultural nuance, tone, and regional variation. Fluent in both formal and colloquial registers.</div>
+        <div class="comp-tags">
+          <span class="tag">Cebuano→English</span>
+          <span class="tag">English→Cebuano</span>
+          <span class="tag">Cultural Sensitivity</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">✍️</div>
+        <div class="comp-title">Editing & Proofreading</div>
+        <div class="comp-desc">Meticulous review of linguistic data for accuracy, fluency, and grammatical correctness. Trained in systematic document handling and quality control.</div>
+        <div class="comp-tags">
+          <span class="tag">Accuracy</span>
+          <span class="tag">Fluency Check</span>
+          <span class="tag">Grammar</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">🤖</div>
+        <div class="comp-title">AI Language Training</div>
+        <div class="comp-desc">Evaluating, annotating, and reviewing language data to train NLP models. Applying a native speaker's instinct to surface what no algorithm can fake.</div>
+        <div class="comp-tags">
+          <span class="tag">Annotation</span>
+          <span class="tag">Data Evaluation</span>
+          <span class="tag">NLP Support</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">🎙️</div>
+        <div class="comp-title">Voice & Audio Work</div>
+        <div class="comp-desc">Cebuano voice over and dubbing for multimedia. Clear, natural diction in native dialect with authentic regional pronunciation for audio AI training data.</div>
+        <div class="comp-tags">
+          <span class="tag">Voice Over</span>
+          <span class="tag">Dubbing</span>
+          <span class="tag">Audio Clarity</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">📋</div>
+        <div class="comp-title">Administrative Expertise</div>
+        <div class="comp-desc">Proven ability to manage files, spreadsheets, and reports with precision. Strong organizational systems ensure reliable delivery and traceable work history.</div>
+        <div class="comp-tags">
+          <span class="tag">Documentation</span>
+          <span class="tag">Spreadsheets</span>
+          <span class="tag">File Management</span>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon">🤝</div>
+        <div class="comp-title">Remote Collaboration</div>
+        <div class="comp-desc">Experienced in working within team structures, meeting deadlines, and communicating effectively across departments — adaptable to global remote workflows.</div>
+        <div class="comp-tags">
+          <span class="tag">Team Player</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGE PROFILE -->
+  <section class="lang-section" id="language">
+    <div class="container">
+      <p class="section-eyebrow">Language Profile</p>
+      <h2 class="section-title">A native voice for <em>AI training</em></h2>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-card-title">Cebuano (Bisaya)</div>
+          <div class="lang-card-sub">Native Language</div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Speaking</span><span>Native</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:100%"></div></div>
+          </div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Reading</span><span>Native</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:100%"></div></div>
+          </div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Writing</span><span>Advanced</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:92%"></div></div>
+          </div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Regional Variation Awareness</span><span>High</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:88%"></div></div>
+          </div>
+          <p style="font-size:13px;color:var(--dim);margin-top:20px;">Raised in Linamon, Lanao del Norte — a Mindanao region where Cebuano is spoken daily in its authentic Bisaya form.</p>
+          <ul class="regional-list">
+            <li>Linamon Bisaya</li>
+            <li>Mindanao Cebuano</li>
+            <li>Colloquial Register</li>
+            <li>Formal Register</li>
+          </ul>
+        </div>
+        <div class="lang-card">
+          <div class="lang-card-title">English</div>
+          <div class="lang-card-sub">Academic & Professional Language</div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Written Communication</span><span>Advanced</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:88%"></div></div>
+          </div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Reading Comprehension</span><span>Advanced</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:90%"></div></div>
+          </div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Speaking</span><span>Proficient</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:80%"></div></div>
+          </div>
+          <div class="proficiency-bar">
+            <div class="prof-label"><span>Academic Writing</span><span>Strong</span></div>
+            <div class="prof-track"><div class="prof-fill" style="width:85%"></div></div>
+          </div>
+          <p style="font-size:13px;color:var(--dim);margin-top:20px;">Four years of university education conducted in English, with extensive academic writing, research, and communication throughout the BBA program.</p>
+          <ul class="regional-list">
+            <li>Academic English</li>
+            <li>Business Writing</li>
+            <li>Report Drafting</li>
+            <li>Correspondence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp-section" id="experience">
+    <div class="container">
+      <p class="section-eyebrow">Professional Background</p>
+      <h2 class="section-title">Where I've <em>applied</em> my skills</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-date">January 2025 – May 2025</div>
+          <div class="timeline-role">On-the-Job Trainee</div>
+          <div class="timeline-org">Municipality of Linamon, Lanao del Norte</div>
+          <ul class="timeline-list">
+            <li>Completed a government administrative internship, gaining hands-on experience in official documentation, financial record management, and public sector communication.</li>
+            <li>Sorted and organized government files, spreadsheets, and official reports — developing the systematic accuracy essential for language annotation and data work.</li>
+            <li>Supported staff in bilingual (Filipino/English) daily communications, honing the ability to switch registers and convey accurate meaning across language contexts.</li>
+            <li>Collaborated with fellow interns on group projects and presentations, demonstrating team coordination and structured communication skills vital for remote work.</li>
+            <li>Expanded technical proficiency across office software platforms, demonstrating adaptability to new digital tools — a key trait for AI training environments.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="edu-section" id="education">
+    <div class="container">
+      <p class="section-eyebrow">Academic Background</p>
+      <h2 class="section-title">A foundation built on <em>precision</em></h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-level">Tertiary · 2021–2025</div>
+          <div class="edu-school">St. Peter's College</div>
+          <div class="edu-detail">Bachelor of Business Administration<br>Major in Financial Management</div>
+          <div class="highlight-pill">CGPA: 1.71</div>
+          <div class="edu-year">Graduated 2025</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-level">Secondary · 2015–2021</div>
+          <div class="edu-school">Our Lady of Perpetual Help Academy</div>
+          <div class="edu-detail">Linamon, Kauswagan<br>Lanao del Norte</div>
+          <div class="edu-year">Completed 2021</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-level">Primary · 2008–2015</div>
+          <div class="edu-school">Linamon Central School</div>
+          <div class="edu-detail">Linamon, Lanao del Norte<br>Foundation in bilingual instruction</div>
+          <div class="edu-year">Completed 2015</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <p class="cta-eyebrow">Ready to Collaborate</p>
+    <h2 class="cta-title">Let's shape the future of<br><em>Cebuano AI</em> together</h2>
+    <p class="cta-body">I bring a native speaker's authenticity, a scholar's precision, and a fresh graduate's energy to every linguistic task. Let's talk.</p>
+    <a href="mailto:kcgeraldizo.202100048@gmail.com" class="cta-btn">Get In Touch</a>
+  </section>
+
+</main>
+
+</body>
+</html>
